@@ -1,0 +1,13 @@
+sources:
+  - {owner: Lenovo, purpose: hardware specifications, url: 'https://psref.lenovo.com/syspool/Sys/PDF/Legion/Legion_Go_8ASP2/Legion_Go_8ASP2_Spec.pdf', status: verified}
+  - {owner: Valve, purpose: official controller identification, url: 'https://store.steampowered.com/hardware/steamcontroller', status: verified}
+  - {purpose: protective enclosure, url: 'https://makerworld.com/en/models/2725047-legion-go-2-protective-case', status: http_402}
+  - {purpose: visual model, url: 'https://3dmodels.org/3d-models/lenovo-legion-go-2/', status: proxy_denied}
+  - {purpose: folding case precedent, url: 'https://cults3d.com/en/3d-model/gadget/pc-handheld-play-work-case', status: proxy_denied}
+  - {purpose: rail connector, url: 'https://cults3d.com/en/3d-model/gadget/controller-connector-for-lenovo-legion-go-2', status: proxy_denied}
+  - {purpose: base mounting accessory, url: 'https://getmechanism.com/products/basegrip-for-legion-go-2', status: proxy_denied}
+  - {purpose: accessory files, url: 'https://www.printables.com/@get_mechanism/models', status: proxy_denied}
+  - {owner: Valve, purpose: controller shell and keep-outs, url: 'https://gitlab.steamos.cloud/SteamHardware/SteamController/-/tree/e10919b4b86249817aaca1160aa136ef5622c533', license: CC-BY-NC-SA-4.0, status: verified}
+assets:
+  panel_proxy: {origin: original CAD envelope, units: mm, physical_accuracy: unverified}
+  controller_proxy: {origin: original CAD envelope, units: mm, physical_accuracy: unverified}
