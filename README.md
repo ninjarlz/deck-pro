@@ -1,44 +1,57 @@
 # Deck Pro Fold
 
-An open-back Legion Go 2 lid folds over a removable second-generation Steam Controller. The current CAD uses an offset hinge spine, four wraparound guards and a detachable central keeper. Fit and load capacity still require prototype testing.
+Prototyp składanej konsoli z tabletem Lenovo Legion Go 2 i kontrolerem Steam Controller drugiej generacji. Dolna skorupa łączy oba mocowania zawiasów z kołyską pada. Jej środkowa część ma grubość 2,8 mm i zwęża się między dłońmi, dzięki czemu gracz trzyma oryginalne uchwyty kontrolera.
 
-![Fold CAD at 105 degrees](exports/previews/fold-cad.png)
+**[Pobierz złożenie STEP do FreeCAD](exports/reinforced/deck-pro-fold.step)** · [Siedem części STL](exports/reinforced) · [Dokumentacja mechaniczna](docs/reinforced.md)
 
-[STEP assembly](exports/fold/deck-pro-fold.step) · [STL parts and measurements](exports/fold) · [Build and engineering notes](docs/fold.md) · [Approved visual concept](exports/previews/deck-pro-fold.png)
+## Widoki modelu CAD
 
-The assembled Fold STEP and product renders include controller geometry by Valve Corporation and are distributed under [CC BY-NC-SA 4.0](exports/fold/Valve-license.txt).
+![Otwarta konsola przy kącie 105°, widziana od strony gracza](exports/previews/reinforced.png)
 
-## Semi-open base with forward pivot
+| Tył klapy i mocowanie zawiasów | Profil boczny przy 105° |
+| --- | --- |
+| ![Widok od tyłu](exports/previews/reinforced-rear.png) | ![Widok z boku](exports/previews/reinforced-side.png) |
 
-![Semi-open base with the official Valve controller](exports/previews/semi-open.png)
+**Spód podstawy.** Na tym ujęciu widać tylną belkę, otwór między uchwytami i dostęp do nakrętek przedniego mocowania.
 
-This alternative brings the screen 25 mm closer to the player at the same grip and opening angle. [Design comparison](docs/semi-open.md) · [Assembly STEP](exports/semi-open/deck-pro-fold.step) · [Prototype parts](exports/semi-open)
+![Kołyska i Steam Controller od spodu](exports/previews/reinforced-underside.png)
 
-## Reinforced lower shell
+Rendery i STEP wykorzystują oficjalną powierzchnię obudowy Valve. Tablet odwzorowano bryłą o wymiarach katalogowych Lenovo **206 × 136,7 × 22,95 mm**. Grafika ekranu jest ilustracyjna.
 
-A ribbed lower skin connects the forward hinge supports and central saddle, with an opening between the grips. [Underside view](exports/previews/reinforced-underside.png) · [STEP assembly](exports/reinforced/deck-pro-fold.step) · [Section, mass and ergonomic comparison](docs/reinforced.md)
+## Ile może ważyć zestaw?
 
-## Earlier envelope study
+**Około 1,31 kg** w modelu obliczeniowym. Przyjęto 710 g dla tabletu bez fabrycznych kontrolerów i katalogowe 292 g dla Steam Controllera. Lenovo podaje jedynie przybliżoną masę zestawu z kontrolerami. Wkład siedmiu części z pełnego PETG wynosi około **303 g**, w tym 168 g kołyski i 116 g ramki ekranu. Pozostałe kilka gramów przypada na dwie modelowe stalowe osie.
 
-V0.1 parametric feasibility assembly for a clamshell pairing the Legion Go 2 tablet with the second-generation Steam Controller. The STEP contains eight named solids. Both devices are rectangular study envelopes. The STL parts are suitable for unloaded geometry inspection only.
+Gęstości użyte w obliczeniach to 1,27 g/cm³ dla PETG i 7,85 g/cm³ dla stali. Wypełnienie i obrysy druku zmienią masę części. Dobór docelowych zawiasów, śruby i miękkie podkładki również wpłyną na wynik. [Źródła wymiarów i mas](references/README.md)
 
-![Open layout](exports/previews/open_front.png)
+## Obciążenie nadgarstków
 
-## Reproduce
-Tested on Linux with CPython 3.12. From the repository root:
+Przy otwarciu **105°** środek masy wypada około **57 mm za przyjętą linią podparcia dłoni**. Daje to **0,737 N·m łącznie na obie dłonie**. Bardziej pionowy ekran skraca to ramię. Poniższe wartości dotyczą nieruchomej konsoli z poziomą podstawą, podpartej wyłącznie dłońmi.
+
+| Kąt otwarcia | Moment na obie dłonie | Moment od ciężaru klapy na parę zawiasów |
+| --- | ---: | ---: |
+| 0° · zamknięta | 0,369 N·m | 0,677 N·m |
+| 90° · ekran pionowo | 0,571 N·m | 0,263 N·m |
+| 105° · pozycja na renderach | 0,737 N·m | 0,429 N·m |
+| 120° | 0,874 N·m | 0,566 N·m |
+| 135° | 0,972 N·m | 0,664 N·m |
+
+Model mnoży ciężar przez poziomą odległość środka masy od linii podparcia. Przyjęto ją 35 mm przed osią zawiasów, w stronę gracza. Chwyt, pochylenie podstawy i oparcie jej na kolanach zmieniają obciążenie. Komfort podczas gry wymaga próby fizycznej. [Pełne wyniki obliczeń](exports/reinforced/balance.csv)
+
+## Stan prototypu
+
+Przy zamknięciu minimalny odstęp klapy od kontrolera w neutralnym położeniu wynosi **6,04 mm**. Prześwit pomiędzy kołyską a obudową pada wynosi **1,42 mm**. Do sprawdzenia na prototypie pozostają pełny ruch drążków i spustów, dostęp do tylnych przycisków, portów i wentylacji oraz ugięcie klapy pod naciskiem. Modelowe osie wymagają zastąpienia dobranymi zawiasami momentowymi z ogranicznikami. Pierwszą próbę nośności należy wykonać z obciążnikiem zastępującym tablet. [Prześwity CAD](exports/reinforced/clearance.csv) · [Raport testów](exports/validation.xml)
+
+## Odtworzenie złożenia
+
+Z katalogu repozytorium, z Pythonem 3.12 i plikiem Valve `SC_solid_stp_20260429.stp` pobranym z podanej rewizji:
+
 ```sh
 python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements.lock
-PYTHONPATH=src .venv/bin/python -m deck_pro.export
-PYTHONPATH=src .venv/bin/python -m deck_pro.balance > exports/balance.csv
+PYTHONPATH=src .venv/bin/python -m deck_pro.fold /path/to/SC_solid_stp_20260429.stp exports/reinforced
+PYTHONPATH=src .venv/bin/python -m deck_pro.beam_section > exports/reinforced/section.csv
 .venv/bin/python -m pytest -q --junitxml=exports/validation.xml
 ```
 
-Open [the STEP assembly](exports/step/open.step) in FreeCAD. Inspect [the nine CAD views](exports/previews), [four prototype meshes](exports/stl), [geometric test report](exports/validation.xml) and [load cases](exports/balance.csv). Change Layout in src/deck_pro/assembly.py to explore envelope sizes and pivot offsets. The default study envelopes are 206 × 136.7 × 22.95 mm (Lenovo PSREF) and 159 × 111 × 65 mm (Valve STEP bounds rounded up). Device contact surfaces and operating clearances remain unverified.
-
-[Source and license audit](references/README.md) · [Engineering assumptions and risks](docs/engineering.md) · [Measurement worksheet](docs/measurements.md)
-
-## Next iteration
-Validate hardware references and collect the worksheet dimensions. Print short rail and saddle coupons. Select a rated metal hinge and design positive retention, stops and modular anti-rotation keys before building a loaded prototype. Keyboard and dock modules follow validation of the gaming interface.
-
-Apache-2.0 covers original project code, documentation and generated study geometry. Product names identify the intended hardware. No vendor models are included.
+Oryginalny kod projektu jest dostępny na licencji Apache-2.0. Model obudowy Steam Controllera pochodzi od Valve Corporation. Złożenie zawierające ten model i rendery podlegają CC BY-NC-SA 4.0. [Repozytorium CAD Valve](https://gitlab.steamos.cloud/SteamHardware/SteamController/-/tree/e10919b4b86249817aaca1160aa136ef5622c533) · [Warunki Valve](references/Valve-license.txt) · [Licencja kodu](LICENSE)

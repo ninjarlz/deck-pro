@@ -1,11 +1,11 @@
-"""Section comparison for the middle of the rear crossmember. Outputs mm units."""
+"""Cross section for the middle of the rear crossmember. Outputs mm units."""
 import csv
 import sys
 import cadquery as cq
 from OCP.BRepGProp import BRepGProp
 from OCP.GProp import GProp_GProps
 from OCP.gp import gp_Ax1, gp_Dir
-from .fold import Fold, geometry
+from .fold import geometry
 
 def section(saddle):
     # Same transverse beam station and rear-beam window for both saddles.
@@ -21,6 +21,6 @@ def section(saddle):
 if __name__=="__main__":
     rows=csv.writer(sys.stdout)
     rows.writerow(["variant","area_mm2","centroidal_Iy_mm4"])
-    for label,enabled in [("semi-open",False),("reinforced",True)]:
-        fixed,_=geometry(Fold(hinge_y=25,hinge_x=88,lower_shell=enabled))
-        rows.writerow([label,*[round(x,3) for x in section(fixed["saddle"].val())]])
+    fixed,_=geometry()
+    area,inertia=section(fixed["saddle"].val())
+    rows.writerow(["reinforced",round(area,3),round(inertia,3)])

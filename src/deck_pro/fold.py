@@ -14,12 +14,11 @@ class Fold:
     wall: float = 5.2
     pivot: float = 50
     lid_offset: float = 20
-    hinge_x: float = 52
+    hinge_x: float = 88
     fastener: float = 3.3
     tap_pilot: float = 2.5
     shaft: float = 4.1
-    hinge_y: float = 0
-    lower_shell: bool = False
+    hinge_y: float = 25
 
 
 def rounded(w,h,t,x,y,z,r):
@@ -96,27 +95,16 @@ def geometry(p=Fold()):
                 rim=rim.cut(bore(x,y,z-.1,p.tap_pilot,8.1))
                 ear=ear.cut(bore(x,y,z-4.1,p.fastener,4.2))
             moving[f"ear_{sx}_{sy}"]=ear
-    # Deep rear crossmember with two integral webs. Central opening for cable routing.
-    # An offset spine brings the pivot low in gaming position while carrying
-    # the closed lid above the controls. Its underside is continuous across X.
-    spine=(cq.Workplane("YZ",origin=(-72,0,0)).polyline([
-        (1,z-8),(6,z-13),(12,z-9),(13,z+3),(8,z+5),(2,z+1)])
-        .close().extrude(144).edges("|X").fillet(1.3))
-    if not p.hinge_y:
-        rim=rim.union(spine)
-    if p.hinge_y:
-        bridge=rounded(2*p.hinge_x+12,16,9,0,1,17,5)
-        # Open belly and central access for the puck. Rear deck widens into
-        # two side flanges; both grip tips and the thumb surface remain exposed.
-        for side in (-1,1):
-            wing=[(13,-6),(86,-6),(93,0),(93,56),(84,59),
-                  (80,32),(74,20),(46,12),(15,12)]
-            deck=(cq.Workplane("XY",origin=(0,0,15))
-                  .polyline([(side*x,y) for x,y in wing]).close().extrude(4)
-                  .edges("|Z").fillet(2))
-            bridge=bridge.union(deck)
-    else:
-        bridge=rounded(127,12,12,0,1,36,3)
+    bridge=rounded(2*p.hinge_x+12,16,9,0,1,17,5)
+    # Open belly and central access for the puck. Rear deck widens into
+    # two side flanges; both grip tips and the thumb surface remain exposed.
+    for side in (-1,1):
+        wing=[(13,-6),(86,-6),(93,0),(93,56),(84,59),
+              (80,32),(74,20),(46,12),(15,12)]
+        deck=(cq.Workplane("XY",origin=(0,0,15))
+              .polyline([(side*x,y) for x,y in wing]).close().extrude(4)
+              .edges("|Z").fillet(2))
+        bridge=bridge.union(deck)
     for sx in (-1,1):
         x=sx*p.hinge_x
         outer=x+sx*14
@@ -124,14 +112,11 @@ def geometry(p=Fold()):
             (-4,p.pivot),(3,p.pivot-2),(12,z-7),(9,z+1),(2,z-4)])
             .close().extrude(12))
         rim=rim.union(neck).union(barrel(outer,p.pivot,12,p))
-        web=(cq.Workplane("YZ",origin=(x-6,0,0)).polyline([
-            (-5,33),(7,33),(7,p.pivot-8),(4,p.pivot),(0,p.pivot+2),(-5,p.pivot)]).close().extrude(12))
-        if p.hinge_y:
-            # Taper below the lid sweep at the rear; stop before the grip horns.
-            profile=[(-3,14),(6,12),(69,14),(77,20),(76,26),
-                     (43,34),(32,47),(26,51),(19,45),(8,25),(-3,21)]
-            web=(cq.Workplane("YZ",origin=(x-6,0,0)).polyline(profile).close()
-                 .extrude(12).edges("|X").fillet(2))
+        # Taper below the lid sweep at the rear; stop before the grip horns.
+        profile=[(-3,14),(6,12),(69,14),(77,20),(76,26),
+                 (43,34),(32,47),(26,51),(19,45),(8,25),(-3,21)]
+        web=(cq.Workplane("YZ",origin=(x-6,0,0)).polyline(profile).close()
+             .extrude(12).edges("|X").fillet(2))
         bridge=bridge.union(web).union(barrel(x,p.pivot,12,p).translate((0,p.hinge_y,0)))
         for xx in (outer,x):
             tool=cq.Workplane("YZ",origin=(xx-8,0,p.pivot)).circle(p.shaft/2).extrude(16)
@@ -140,12 +125,8 @@ def geometry(p=Fold()):
         fixed[f"axle_{sx}"]=cq.Workplane("YZ",origin=(min(x,outer)-7,0,p.pivot)).circle(2).extrude(28).translate((0,p.hinge_y,0))
         # Twin underside rails run between the user's hands, clear of the outer grips.
         rib=(cq.Workplane("YZ",origin=(sx*22-5,0,0)).polyline([
-            (-4,32),(8,38),(17,25),(91,25),(108,28),(112,27),
-            (112,18),(92,17),(16,17),(4,29),(-4,30)]).close().extrude(10))
-        if p.hinge_y:
-            rib=(cq.Workplane("YZ",origin=(sx*22-5,0,0)).polyline([
-                (0,15),(3,21),(18,25),(91,25),(108,28),(112,27),
-                (112,18),(92,17),(17,17),(8,14)]).close().extrude(10))
+            (0,15),(3,21),(18,25),(91,25),(108,28),(112,27),
+            (112,18),(92,17),(17,17),(8,14)]).close().extrude(10))
         bridge=bridge.union(rib)
     bridge=bridge.union(rounded(57,12,10,0,108,22,3))
     keeper=rounded(57,8,21,0,110,37.5,3).union(rounded(55,14,4,0,107,47,3))
@@ -154,16 +135,17 @@ def geometry(p=Fold()):
         (-16,52),(-16,47),(-10,39),(10,39),(16,47),(16,52)])
         .close().extrude(24))
     keeper=keeper.cut(relief)
-    if p.lower_shell:
-        bridge=bridge.union(reinforced_shell())
+    bridge=bridge.union(reinforced_shell())
     bridge=bridge.cut(keeper)  # Seat the keeper flush across both rail tips.
     for x in (-19,19):
         bridge=bridge.cut(bore(x,109,16,p.fastener,13))
         keeper=keeper.cut(bore(x,109,26,p.fastener,25))
     fixed.update(saddle=bridge,front_keeper=keeper)
+    # Seat each hinge-side corner guard flush against the offset neck.
+    for side in (-1,1):
+        rim=rim.cut(moving[f"ear_{side}_-1"])
     moving["lid_frame"]=rim
-    if p.hinge_y:
-        moving={name:part.translate((0,p.hinge_y,0)) for name,part in moving.items()}
+    moving={name:part.translate((0,p.hinge_y,0)) for name,part in moving.items()}
     return fixed,moving
 
 
@@ -257,8 +239,5 @@ if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("valve_step",type=Path)
     parser.add_argument("output",type=Path)
-    variants=parser.add_mutually_exclusive_group()
-    variants.add_argument("--reinforced",action="store_true",help="Forward axis with ribbed belly shell")
-    variants.add_argument("--semi-open",action="store_true",help="Forward axis and open-sided lower housing")
     args=parser.parse_args()
-    generate(args.valve_step,args.output,Fold(hinge_y=25,hinge_x=88,lower_shell=args.reinforced) if args.semi_open or args.reinforced else Fold())
+    generate(args.valve_step,args.output)

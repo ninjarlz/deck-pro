@@ -10,4 +10,4 @@ sources:
   - {owner: Valve, purpose: controller shell and keep-outs, url: 'https://gitlab.steamos.cloud/SteamHardware/SteamController/-/tree/e10919b4b86249817aaca1160aa136ef5622c533', license: CC-BY-NC-SA-4.0, status: verified}
 assets:
   panel_proxy: {origin: original CAD envelope, units: mm, physical_accuracy: unverified}
-  controller_proxy: {origin: original CAD envelope, units: mm, physical_accuracy: unverified}
+  controller: {origin: Valve external shell STEP, units: mm, pose: neutral}

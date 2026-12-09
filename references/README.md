@@ -11,6 +11,6 @@ Before adopting a file, record its publisher, generation, URL, revision, checksu
 
 The screen surround has four prominent corner guards joined by narrow rails with open side sections. Use the corners as candidate pad locations, subject to confirming which housing surfaces can carry load clear of the glass. Locate rail openings from the actual port and airflow map.
 
-Two exposed hinge barrels sit along the lower display edge, immediately above the controller. V0.1 already models two coaxial pivots. Moving them closer to the controller as pictured requires a new sweep with the sticks at full travel and the selected hinge flanges included.
+Two exposed hinge barrels sit along the lower display edge, immediately above the controller. The assembly models two coaxial pivots. Moving them closer to the controller as pictured requires a new sweep with the sticks at full travel and the selected hinge flanges included.
 
 The lower cradle follows the front centre edge between the original grips. Two short tabs appear below the rectangular trackpads. Explore this central retention area while keeping thumb travel and grip surfaces free. This perspective leaves rear-button clearance, the release mechanism and the closed screen gap unresolved.
