@@ -8,6 +8,12 @@ An open-back Legion Go 2 lid folds over a removable second-generation Steam Cont
 
 The assembled Fold STEP and product renders include controller geometry by Valve Corporation and are distributed under [CC BY-NC-SA 4.0](exports/fold/Valve-license.txt).
 
+## Semi-open base with forward pivot
+
+![Semi-open base with the official Valve controller](exports/previews/semi-open.png)
+
+This alternative brings the screen 25 mm closer to the player at the same grip and opening angle. [Design comparison](docs/semi-open.md) · [Assembly STEP](exports/semi-open/deck-pro-fold.step) · [Prototype parts](exports/semi-open)
+
 ## Earlier envelope study
 
 V0.1 parametric feasibility assembly for a clamshell pairing the Legion Go 2 tablet with the second-generation Steam Controller. The STEP contains eight named solids. Both devices are rectangular study envelopes. The STL parts are suitable for unloaded geometry inspection only.
