@@ -38,6 +38,10 @@ Przy otwarciu **105°** środek masy wypada około **57 mm za przyjętą linią 
 
 Model mnoży ciężar przez poziomą odległość środka masy od linii podparcia. Przyjęto ją 35 mm przed osią zawiasów, w stronę gracza. Chwyt, pochylenie podstawy i oparcie jej na kolanach zmieniają obciążenie. Komfort podczas gry wymaga próby fizycznej. [Pełne wyniki obliczeń](exports/reinforced/balance.csv)
 
+## Miejsce na dłonie
+
+Końcówki uchwytów są odsłonięte. Dalej w stronę bumperów szczelina między uchwytem a bocznym wspornikiem zwęża się miejscowo do 6,26 mm. Zbadane proste podejścia próbnika do okolic bumperów i spustów kolidują z zabudową. Swoboda pełnego ruchu palca wymaga przymiarki. [Analiza chwytu, przekroje i wyniki](docs/grip-access.md)
+
 ## Stan prototypu
 
 Przy zamknięciu minimalny odstęp klapy od kontrolera w neutralnym położeniu wynosi **6,04 mm**. Prześwit pomiędzy kołyską a obudową pada wynosi **1,42 mm**. Do sprawdzenia na prototypie pozostają pełny ruch drążków i spustów, dostęp do tylnych przycisków, portów i wentylacji oraz ugięcie klapy pod naciskiem. Modelowe osie wymagają zastąpienia dobranymi zawiasami momentowymi z ogranicznikami. Pierwszą próbę nośności należy wykonać z obciążnikiem zastępującym tablet. [Prześwity CAD](exports/reinforced/clearance.csv) · [Raport testów](exports/validation.xml)
