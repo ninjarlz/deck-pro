@@ -14,6 +14,10 @@ The assembled Fold STEP and product renders include controller geometry by Valve
 
 This alternative brings the screen 25 mm closer to the player at the same grip and opening angle. [Design comparison](docs/semi-open.md) · [Assembly STEP](exports/semi-open/deck-pro-fold.step) · [Prototype parts](exports/semi-open)
 
+## Reinforced lower shell
+
+A ribbed lower skin connects the forward hinge supports and central saddle, with an opening between the grips. [Underside view](exports/previews/reinforced-underside.png) · [STEP assembly](exports/reinforced/deck-pro-fold.step) · [Section, mass and ergonomic comparison](docs/reinforced.md)
+
 ## Earlier envelope study
 
 V0.1 parametric feasibility assembly for a clamshell pairing the Legion Go 2 tablet with the second-generation Steam Controller. The STEP contains eight named solids. Both devices are rectangular study envelopes. The STL parts are suitable for unloaded geometry inspection only.

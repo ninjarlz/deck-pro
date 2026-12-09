@@ -19,6 +19,7 @@ class Fold:
     tap_pilot: float = 2.5
     shaft: float = 4.1
     hinge_y: float = 0
+    lower_shell: bool = False
 
 
 def rounded(w,h,t,x,y,z,r):
@@ -32,6 +33,33 @@ def bore(x,y,z,d,h):
 def barrel(x,z,length,p):
     return (cq.Workplane("YZ",origin=(x-length/2,0,z))
             .circle(6).circle(p.shaft/2).extrude(length))
+
+
+def reinforced_shell():
+    """Lower skin, rear box beam and belly channel. Positive Z faces the pad."""
+    # Connect the two bearing seats through a closed rear section.
+    skin=rounded(182,16,2.4,0,1,7.2,5)
+    for y in (-5.2,7.2):
+        skin=skin.union(rounded(179,2.8,9,0,y,11.4,1.3))
+    # Broad shoulders feed the shell into the narrow centre between the hands.
+    half=[(0,-6),(84,-6),(91,1),(91,19),(84,24),(66,23),
+          (41,32),(29,47),(29,93),(34,101),(34,109),(28,114),(0,114)]
+    outline=half+[(-x,y) for x,y in reversed(half[1:-1])]
+    belly=(cq.Workplane("XY",origin=(0,0,8)).polyline(outline).close()
+           .extrude(2.8).edges("|Z").fillet(3))
+    # Access opening between two continuous ribs; edges stay away from grip tips.
+    belly=belly.cut(rounded(30,46,8,0,63,10,8))
+    belly=belly.faces(">Z or <Z").edges().fillet(.8)
+    skin=skin.union(belly)
+    for side in (-1,1):
+        rail=rounded(3.2,105,10,side*23.5,59,14.4,1.5)
+        shoulder=[(22,37),(26,39),(36,17),(82,12),(83,8),(33,13)]
+        gusset=(cq.Workplane("XY",origin=(0,0,10))
+                .polyline([(side*x,y) for x,y in shoulder]).close().extrude(6))
+        skin=skin.union(rail).union(gusset)
+    for x in (-19,19):
+        skin=skin.cut(bore(x,109,4,10,16))
+    return skin
 
 
 def geometry(p=Fold()):
@@ -126,6 +154,8 @@ def geometry(p=Fold()):
         (-16,52),(-16,47),(-10,39),(10,39),(16,47),(16,52)])
         .close().extrude(24))
     keeper=keeper.cut(relief)
+    if p.lower_shell:
+        bridge=bridge.union(reinforced_shell())
     bridge=bridge.cut(keeper)  # Seat the keeper flush across both rail tips.
     for x in (-19,19):
         bridge=bridge.cut(bore(x,109,16,p.fastener,13))
@@ -227,6 +257,8 @@ if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("valve_step",type=Path)
     parser.add_argument("output",type=Path)
-    parser.add_argument("--semi-open",action="store_true",help="Forward axis and open-sided lower housing")
+    variants=parser.add_mutually_exclusive_group()
+    variants.add_argument("--reinforced",action="store_true",help="Forward axis with ribbed belly shell")
+    variants.add_argument("--semi-open",action="store_true",help="Forward axis and open-sided lower housing")
     args=parser.parse_args()
-    generate(args.valve_step,args.output,Fold(hinge_y=25,hinge_x=88) if args.semi_open else Fold())
+    generate(args.valve_step,args.output,Fold(hinge_y=25,hinge_x=88,lower_shell=args.reinforced) if args.semi_open or args.reinforced else Fold())
