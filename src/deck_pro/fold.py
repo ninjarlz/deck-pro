@@ -19,6 +19,7 @@ class Fold:
     tap_pilot: float = 2.5
     shaft: float = 4.1
     hinge_y: float = 25
+    gate_depth: float = 18
 
 
 def rounded(w,h,t,x,y,z,r):
@@ -79,7 +80,7 @@ def geometry(p=Fold()):
         for offset in (-40,0,40):
             window=block(20,31,14,side*wo/2,cy+offset,z+height/2).edges("|X").fillet(3)
             rim=rim.cut(window)
-    # Four rear corner ledges and four separately removable front retaining ears.
+    # Four corner ledges with front guards; the upper pair becomes part of the gate.
     for sx in (-1,1):
         for sy in (-1,1):
             cx=sx*(wo/2-11); yy=cy+sy*(ho/2-8)
@@ -90,7 +91,7 @@ def geometry(p=Fold()):
             points=[(sx*(wo/2-u),cy+sy*(ho/2-v)) for u,v in outline]
             ear=(cq.Workplane("XY",origin=(0,0,z-4)).polyline(points).close()
                  .extrude(4).faces("<Z").edges().chamfer(.65))
-            for dx in (12,23):
+            for dx in ((12,23) if sy<0 else ()):
                 x=sx*(wo/2-dx); y=cy+sy*(ho/2-2.8)
                 rim=rim.cut(bore(x,y,z-.1,p.tap_pilot,8.1))
                 ear=ear.cut(bore(x,y,z-4.1,p.fastener,4.2))
@@ -99,8 +100,8 @@ def geometry(p=Fold()):
     # Open belly and central access for the puck. Rear deck widens into
     # two side flanges; both grip tips and the thumb surface remain exposed.
     for side in (-1,1):
-        wing=[(13,-6),(86,-6),(93,0),(93,56),(84,59),
-              (80,32),(74,20),(46,12),(15,12)]
+        wing=[(13,-6),(86,-6),(93,0),(93,31),(88,35),
+              (82,28),(76,13),(43,9),(15,12)]
         deck=(cq.Workplane("XY",origin=(0,0,15))
               .polyline([(side*x,y) for x,y in wing]).close().extrude(4)
               .edges("|Z").fillet(2))
@@ -113,8 +114,8 @@ def geometry(p=Fold()):
             .close().extrude(12))
         rim=rim.union(neck).union(barrel(outer,p.pivot,12,p))
         # Taper below the lid sweep at the rear; stop before the grip horns.
-        profile=[(-3,14),(6,12),(69,14),(77,20),(76,26),
-                 (43,34),(32,47),(26,51),(19,45),(8,25),(-3,21)]
+        profile=[(-3,14),(6,12),(32,13),(36,18),(34,27),
+                 (31,39),(30,47),(26,51),(19,45),(8,25),(-3,21)]
         web=(cq.Workplane("YZ",origin=(x-6,0,0)).polyline(profile).close()
              .extrude(12).edges("|X").fillet(2))
         bridge=bridge.union(web).union(barrel(x,p.pivot,12,p).translate((0,p.hinge_y,0)))
@@ -136,14 +137,52 @@ def geometry(p=Fold()):
         .close().extrude(24))
     keeper=keeper.cut(relief)
     bridge=bridge.union(reinforced_shell())
+    for side in (-1,1):
+        # Open a through-window below the shoulder controls, ahead of the rear beam.
+        finger_window=rounded(42,30,42,side*51,24.5,16,5)
+        bridge=bridge.cut(finger_window)
     bridge=bridge.cut(keeper)  # Seat the keeper flush across both rail tips.
+    # Two locating pegs carry shear; a single hand screw locks the keeper down.
     for x in (-19,19):
-        bridge=bridge.cut(bore(x,109,16,p.fastener,13))
-        keeper=keeper.cut(bore(x,109,26,p.fastener,25))
+        keeper=keeper.union(bore(x,109,21,5,7))
+        bridge=bridge.cut(bore(x,109,20.5,5.5,7))
+    keeper=keeper.union(rounded(80,6,8,0,109,32,2))
+    keeper=keeper.cut(bore(0,110,25,3.4,25))
+    bridge=bridge.cut(bore(0,110,6,3.4,24))
+    bridge=bridge.cut(bore(0,110,16.9,4.1,5.2)).cut(bore(0,110,4,9,13))
+    for x in (-16,16):
+        # Fixed rear hooks engage from the front; keep the centre free for USB.
+        hook=(cq.Workplane("YZ",origin=(x-3.5,0,0)).polyline([
+            (8,19),(12.5,19),(12.5,57),(20,57),(20,60),(8,60)])
+            .close().extrude(7).edges("|X").fillet(1))
+        bridge=bridge.union(hook)
     fixed.update(saddle=bridge,front_keeper=keeper)
     # Seat each hinge-side corner guard flush against the offset neck.
     for side in (-1,1):
         rim=rim.cut(moving[f"ear_{side}_-1"])
+    # A keyed end cap opens the full width of the tablet slide channel.
+    for side in (-1,1):
+        rim=rim.union(moving.pop(f"ear_{side}_1"))
+    top=cy+ho/2
+    seam=top-p.gate_depth
+    cap=rim.intersect(block(wo+2,60,80,0,seam+30,z+10))
+    rim=rim.cut(block(wo+2,60,80,0,seam+30,z+10))
+    for side in (-1,1):
+        x=side*(wo/2-p.wall/2)
+        key=block(3,6,5,x,seam-2,z+height-4)
+        cap=cap.union(key)
+        rim=rim.cut(block(3.5,6.5,5.5,x,seam-2,z+height-4))
+        # Rear bosses put the M3 square nut outside the thin pocket wall.
+        bolt_x=side*(wo/2-5.5)
+        bolt_z=z+height+3.8
+        lug_width=9
+        rim=rim.union(block(lug_width,12,9,bolt_x,seam-6,bolt_z))
+        cap=cap.union(block(lug_width,p.gate_depth-3,9,bolt_x,
+                            seam+(p.gate_depth-3)/2,bolt_z))
+        passage=cq.Workplane("XZ",origin=(bolt_x,top,bolt_z)).circle(1.7).extrude(p.gate_depth+13)
+        cap=cap.cut(passage)
+        rim=rim.cut(passage).cut(block(5.7,2.7,8,bolt_x,seam-7,bolt_z+1.25))
+    moving["tablet_gate"]=cap
     moving["lid_frame"]=rim
     moving={name:part.translate((0,p.hinge_y,0)) for name,part in moving.items()}
     return fixed,moving

@@ -1,0 +1,16 @@
+check,direction_or_axis,result,unit
+lift keeper,sample minimum,1.907,mm
+disengage rear hooks,sample minimum,1.38,mm
+lift pad free,sample minimum,4.273,mm
+locked: first contact,"[-1.0, -0.0, -0.0]",3.5,mm
+locked: first contact,"[1.0, 0.0, 0.0]",3.5,mm
+locked: first contact,"[-0.0, -1.0, -0.0]",1.75,mm
+locked: first contact,"[0.0, 1.0, 0.0]",2.75,mm
+locked: first contact,"[-0.0, -0.0, -1.0]",1.5,mm
+locked: first contact,"[0.0, 0.0, 1.0]",1.75,mm
+locked: first rotational contact,"[-1.0, -0.0, -0.0]",2.5,deg
+locked: first rotational contact,"[1.0, 0.0, 0.0]",2.0,deg
+locked: first rotational contact,"[-0.0, -1.0, -0.0]",3.0,deg
+locked: first rotational contact,"[0.0, 1.0, 0.0]",3.0,deg
+locked: first rotational contact,"[-0.0, -0.0, -1.0]",2.5,deg
+locked: first rotational contact,"[0.0, 0.0, 1.0]",2.5,deg

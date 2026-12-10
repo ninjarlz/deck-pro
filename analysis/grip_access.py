@@ -9,7 +9,7 @@ ROOT = Path("exports/reinforced")
 solids = cq.importers.importStep(str(ROOT / "deck-pro-fold.step")).solids().vals()
 # The Valve exterior is the unique solid spanning both grips and the full controller depth.
 pads = [s for s in solids if 158 < s.BoundingBox().xlen < 160 and 110 < s.BoundingBox().ylen < 112]
-assert len(pads) == 1 and len(solids) == 11
+assert len(pads) == 1 and len(solids) == 10
 pad = pads[0]
 fixture = cq.Compound.makeCompound([s for s in solids if not s.isSame(pad)])
 

@@ -20,7 +20,7 @@ def test_skin_has_access_and_keeps_grip_regions_open(saddles):
 @pytest.mark.parametrize("angle",range(0,136,5))
 def test_lid_clears_ribbed_base(saddles,angle):
     _,saddle,moving,p=saddles
-    for name in ("lid_frame","tablet_envelope"):
+    for name in ("lid_frame","tablet_envelope","tablet_gate"):
         assert pose(moving[name].val(),p,angle).intersect(saddle).Volume()<.001
 
 def test_rear_beam_section(saddles):
